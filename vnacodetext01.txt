@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V & A Carriers CC | Bulk Transport, Bricks, Containers & Cargo</title>
+  <meta name="description" content="V & A Carriers CC provides dependable transport for bricks, paving, loose cargo and containers across Cape Town and the Western Cape." />
+  <style>
+    :root {
+      --navy: #0b1835;
+      --blue: #2448a6;
+      --ink: #111827;
+      --muted: #5b6475;
+      --line: rgba(17, 24, 39, 0.08);
+      --soft: #f5f7fb;
+      --white: #ffffff;
+      --accent: #ff8a1c;
+      --accent-2: #ffb15f;
+      --shadow: 0 20px 60px rgba(7, 14, 35, 0.18);
+      --shadow-soft: 0 12px 30px rgba(7, 14, 35, 0.08);
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, Arial, Helvetica, sans-serif; color: var(--ink); background: var(--white); line-height: 1.5; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 32px)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); background: rgba(11, 24, 53, 0.85); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand img { width: 56px; height: 56px; object-fit: contain; border-radius: 16px; background: white; padding: 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+    .brand-text { color: white; min-width: 0; }
+    .brand-text strong { display: block; font-size: 1rem; letter-spacing: 0.02em; }
+    .brand-text span { display: block; font-size: 0.87rem; color: rgba(255,255,255,0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 20px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 700; transition: 0.25s ease; white-space: nowrap; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1e1408; box-shadow: 0 18px 30px rgba(255, 138, 28, 0.28); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-secondary { color: white; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); }
+    .hero { position: relative; min-height: 92vh; color: white; overflow: hidden; background: linear-gradient(115deg, rgba(7, 13, 30, 0.9) 0%, rgba(11, 24, 53, 0.72) 45%, rgba(15, 37, 90, 0.32) 100%), url('image003.jpg') center center / cover no-repeat; }
+    .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 180px; background: linear-gradient(to top, rgba(11,24,53,0.86), transparent); pointer-events: none; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 34px; align-items: center; min-height: 92vh; padding: 48px 0 64px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; font-weight: 700; margin-bottom: 20px; }
+    h1 { margin: 0 0 16px; font-size: clamp(2.6rem, 5.2vw, 5.4rem); line-height: 0.95; letter-spacing: -0.04em; max-width: 10.5ch; }
+    .hero p.lead { margin: 0; max-width: 690px; font-size: clamp(1rem, 1.55vw, 1.24rem); color: rgba(255,255,255,0.86); }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+    .hero-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 28px; max-width: 720px; }
+    .hero-point { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.12); font-weight: 600; color: rgba(255,255,255,0.92); }
+    .hero-card { background: rgba(255,255,255,0.95); color: var(--ink); border-radius: 28px; padding: 24px; box-shadow: var(--shadow); max-width: 460px; justify-self: end; }
+    .mini-rating { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; background: #fff6ea; border-radius: 999px; color: #8a4b00; font-weight: 800; font-size: 0.9rem; margin-bottom: 18px; }
+    .hero-card h2 { margin: 0 0 10px; font-size: 1.65rem; line-height: 1.05; letter-spacing: -0.03em; }
+    .hero-card p { margin: 0 0 16px; color: var(--muted); }
+    .info-list { display: grid; gap: 12px; margin: 18px 0 22px; }
+    .info-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #f8fafc; border: 1px solid var(--line); }
+    .info-icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 1rem; background: #eaf0ff; color: var(--blue); flex: 0 0 auto; }
+    .info-item strong { display: block; font-size: 0.92rem; }
+    .info-item span { color: var(--muted); font-size: 0.95rem; }
+    section { padding: 88px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 28px; }
+    .section-head h2 { margin: 0 0 8px; font-size: clamp(2rem, 3vw, 3.2rem); line-height: 0.98; letter-spacing: -0.04em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 680px; }
+    .split-stats { background: linear-gradient(180deg, #ffffff 0%, #f7f9fd 100%); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .stat { background: white; border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-soft); }
+    .stat strong { display: block; font-size: clamp(1.9rem, 3vw, 2.6rem); letter-spacing: -0.04em; color: var(--navy); }
+    .stat span { display: block; margin-top: 6px; color: var(--muted); font-weight: 600; }
+    .services { background: var(--soft); }
+    .services-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .service-card { background: white; padding: 26px; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--shadow-soft); position: relative; overflow: hidden; }
+    .service-card::before { content: ""; position: absolute; inset: 0 auto auto 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--blue), var(--accent)); }
+    .service-card h3 { margin: 14px 0 10px; font-size: 1.18rem; }
+    .service-card p { margin: 0; color: var(--muted); }
+    .service-icon { width: 52px; height: 52px; border-radius: 16px; background: #edf2ff; display: grid; place-items: center; font-size: 1.35rem; }
+    .visual-proof-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; align-items: stretch; }
+    .proof-main, .proof-stack img, .gallery-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .proof-main { border-radius: 28px; overflow: hidden; min-height: 500px; box-shadow: var(--shadow); position: relative; }
+    .proof-main .overlay { position: absolute; inset: auto 18px 18px 18px; background: rgba(11,24,53,0.78); color: white; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px); border-radius: 22px; padding: 18px; max-width: 520px; }
+    .proof-stack { display: grid; gap: 18px; grid-template-rows: 1fr 1fr; }
+    .proof-stack .tile { border-radius: 26px; overflow: hidden; min-height: 240px; box-shadow: var(--shadow-soft); position: relative; }
+    .badge-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(255,255,255,0.15); font-weight: 700; font-size: 0.86rem; margin-bottom: 10px; }
+    .reviews { background: linear-gradient(180deg, #f5f7fb 0%, #ffffff 100%); }
+    .reviews-wrap { display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 22px; align-items: start; }
+    .reviews-visual, .review-card { background: white; border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-soft); }
+    .reviews-visual { overflow: hidden; }
+    .reviews-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .review-list { display: grid; gap: 18px; }
+    .review-card { padding: 24px; }
+    .stars { color: #ffb11c; letter-spacing: 0.08em; font-size: 1rem; margin-bottom: 10px; }
+    .review-card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .review-card p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+    .gallery { background: #0d1631; color: white; }
+    .gallery .section-head p { color: rgba(255,255,255,0.72); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 14px; }
+    .gallery-tile { overflow: hidden; border-radius: 22px; min-height: 230px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); box-shadow: 0 16px 30px rgba(0,0,0,0.22); }
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+    .process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .process-card { padding: 28px; background: white; border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-soft); }
+    .process-number { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: linear-gradient(135deg, #e7edff, #fff0e0); color: var(--navy); font-weight: 900; font-size: 1.1rem; margin-bottom: 16px; }
+    .cta { padding: 0 0 88px; background: linear-gradient(180deg, #ffffff 0%, #eef3ff 100%); }
+    .cta-card { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--navy), #142a59 60%, #1c3e85 100%); color: white; border-radius: 34px; padding: 34px; box-shadow: var(--shadow); }
+    .cta-card::before, .cta-card::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.08); filter: blur(4px); }
+    .cta-card::before { width: 280px; height: 280px; top: -90px; right: -70px; }
+    .cta-card::after { width: 180px; height: 180px; bottom: -40px; left: -40px; }
+    .cta-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 0.9fr; gap: 24px; align-items: center; }
+    .cta-card h2 { margin: 0 0 10px; font-size: clamp(2rem, 3vw, 3.4rem); line-height: 0.95; letter-spacing: -0.04em; }
+    .cta-card p { margin: 0; color: rgba(255,255,255,0.82); max-width: 650px; }
+    .cta-panel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 22px; backdrop-filter: blur(10px); }
+    .cta-panel .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    footer { background: #091123; color: rgba(255,255,255,0.78); padding: 28px 0 38px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer-grid strong { color: white; }
+    .float-cta { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: flex; flex-direction: column; gap: 10px; }
+    .float-cta a { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 58px; padding: 0 18px; border-radius: 999px; box-shadow: var(--shadow); font-weight: 800; }
+    .float-call { background: white; color: var(--navy); }
+    .float-quote { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1f1306; }
+    @media (max-width: 1100px) {
+      .hero-grid, .visual-proof-grid, .reviews-wrap, .cta-grid { grid-template-columns: 1fr; }
+      .hero-card { justify-self: start; max-width: 100%; }
+      .stats-grid, .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .process-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .span-7, .span-5, .span-4, .span-6 { grid-column: span 1; }
+    }
+    @media (max-width: 760px) {
+      .topbar-inner, .section-head, .footer-grid { flex-direction: column; align-items: flex-start; }
+      .nav-actions { width: 100%; }
+      .nav-actions .btn { flex: 1 1 auto; }
+      .hero { min-height: auto; }
+      .hero-grid { min-height: auto; padding-top: 34px; }
+      .hero-points, .stats-grid, .services-grid, .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-tile { min-height: 220px; }
+      section { padding: 68px 0; }
+      .cta { padding-bottom: 72px; }
+      .cta-card { padding: 26px; }
+      .float-cta a { min-width: 52px; height: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="image0028 - logo blue.jpg" alt="V & A Carriers logo" />
+        <div class="brand-text">
+          <strong>V & A Carriers CC</strong>
+          <span>Transport for bricks, bulk cargo, containers and construction loads</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-secondary" href="tel:0219331748">Call 021 933 1748</a>
+        <a class="btn btn-primary" href="#quote">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Western Cape transport you can trust</div>
+          <h1>Built to move serious loads.</h1>
+          <p class="lead">V & A Carriers CC helps construction suppliers, manufacturers and businesses move bricks, paving, containers, loose cargo and bulk loads with dependable service, experienced drivers and a fleet built for hard work.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#quote">Request a fast quote</a>
+            <a class="btn btn-secondary" href="#fleet">See the fleet</a>
+          </div>
+          <div class="hero-points">
+            <div class="hero-point">Brick and paving deliveries</div>
+            <div class="hero-point">Bulk cargo and loose loads</div>
+            <div class="hero-point">Container and curtain-side transport</div>
+            <div class="hero-point">Based in Blackheath, Cape Town</div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="mini-rating">★★★★★ Google reviews</div>
+          <h2>Real trucks. Real people. Real delivery capability.</h2>
+          <p>This is not a brochure business. It is an active working fleet with on-the-ground capacity, specialised transport experience and visible proof of delivery work.</p>
+          <div class="info-list">
+            <div class="info-item"><div class="info-icon">📍</div><div><strong>Blackheath, Cape Town</strong><span>10 Waggie Road, Blackheath, 7581</span></div></div>
+            <div class="info-item"><div class="info-icon">📞</div><div><strong>Speak to the team</strong><span>021 933 1748</span></div></div>
+            <div class="info-item"><div class="info-icon">✉️</div><div><strong>Email enquiries</strong><span>vnatrans@mweb.co.za</span></div></div>
+          </div>
+          <a class="btn btn-primary" style="width:100%" href="#quote">Start your quote request</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="split-stats">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Transport that looks ready because it is.</h2>
+            <p>The biggest weakness in small transport websites is empty claims. This page flips that. The fleet, the crew, the crane trucks, the brick loads and the curtain-side trailers do the talking.</p>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><strong>2</strong><span>Google reviews shown, both 5-star</span></div>
+          <div class="stat"><strong>6+</strong><span>Branded trucks visible in the uploaded fleet images</span></div>
+          <div class="stat"><strong>Multi-load</strong><span>Bricks, paving, loose cargo, curtain-side and container work</span></div>
+          <div class="stat"><strong>Cape Town</strong><span>Operational base in Blackheath with Western Cape reach</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>What V & A Carriers does best</h2>
+            <p>Keep this direct. Buyers do not want fluff. They want to know whether you can handle the load, arrive on time and deliver without drama.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">🧱</div><h3>Brick and paving transport</h3><p>Reliable movement of building bricks, clay and cement products, paving bricks and packaged material for construction supply chains.</p></article>
+          <article class="service-card"><div class="service-icon">🏗️</div><h3>Crane truck deliveries</h3><p>Truck-mounted crane capability for loading and offloading where practical, ideal for palletised material and selected site deliveries.</p></article>
+          <article class="service-card"><div class="service-icon">📦</div><h3>Bulk cargo and loose loads</h3><p>Flexible transport for business cargo, loose freight and general loads that need dependable handling and experienced operators.</p></article>
+          <article class="service-card"><div class="service-icon">🚛</div><h3>Container and trailer work</h3><p>Curtain-side trailer transport and container-related haulage backed by a visible working fleet and practical operating capacity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Proof on the ground</h2>
+            <p>This section is where trust gets won. These are not generic stock photos. They show the team, the fleet and the type of loads the company actually handles.</p>
+          </div>
+        </div>
+        <div class="visual-proof-grid">
+          <div class="proof-main">
+            <img src="image003.jpg" alt="V & A Carriers fleet and team lined up in the yard" />
+            <div class="overlay">
+              <div class="badge-chip">Fleet and crew</div>
+              <strong style="display:block; font-size:1.35rem; margin-bottom:6px;">A visible operation with branded trucks and working staff</strong>
+              <span style="color:rgba(255,255,255,0.82);">The right first impression for a transport business is simple: show the fleet, show the people, show the work.</span>
+            </div>
+          </div>
+          <div class="proof-stack">
+            <div class="tile"><img src="image006.jpg" alt="Line of V & A Carriers trucks in the yard" /></div>
+            <div class="tile"><img src="image009.jpg" alt="Blue V & A Carriers curtain-side trailer" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>What people are saying</h2>
+            <p>Social proof matters more when a business is lean and practical. Even a small number of genuine 5-star reviews helps reduce friction and gives buyers more confidence to make contact.</p>
+          </div>
+        </div>
+        <div class="reviews-wrap">
+          <div class="reviews-visual"><img src="image0029 - reviews.jpg" alt="Screenshot of Google reviews for V & A Carriers" /></div>
+          <div class="review-list">
+            <article class="review-card"><div class="stars">★★★★★</div><h3>Peter Snell</h3><p>Good people to interact with 👌</p></article>
+            <article class="review-card"><div class="stars">★★★★★</div><h3>Sisa Kamana</h3><p>5-star Google review from a local guide.</p></article>
+            <article class="review-card"><div class="stars">★★★★★</div><h3>Why this matters</h3><p>For transport buyers, trust usually comes from proof, responsiveness and visible capability. This page now leads with all three.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Working gallery</h2>
+            <p>Use real operations photography to show versatility across different delivery contexts. This instantly makes the company feel established, capable and active.</p>
+          </div>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-tile span-7"><img src="image0017.jpg" alt="Truck loaded with brick material at a yard" /></div>
+          <div class="gallery-tile span-5"><img src="image0014.jpg" alt="Truck carrying palletised load" /></div>
+          <div class="gallery-tile span-4"><img src="image0018.jpg" alt="Trailer with crane on site" /></div>
+          <div class="gallery-tile span-4"><img src="image0025.jpg" alt="Rear view of truck unloading on site" /></div>
+          <div class="gallery-tile span-4"><img src="image0026.jpg" alt="Long flatbed crane truck with load" /></div>
+          <div class="gallery-tile span-6"><img src="image0027.jpg" alt="Truck at warehouse loading area" /></div>
+          <div class="gallery-tile span-6"><img src="image006.jpg" alt="Fleet parked in line" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>How to work with V & A Carriers</h2>
+            <p>Make the next step obvious. The job of a landing page is not to explain everything. It is to get the right buyer to call, message or request a quote.</p>
+          </div>
+        </div>
+        <div class="process-grid">
+          <article class="process-card"><div class="process-number">01</div><h3>Send the load details</h3><p>Share what needs to move, where it must be collected and where it must go. Add dates, quantities and anything site-specific.</p></article>
+          <article class="process-card"><div class="process-number">02</div><h3>Get a clear quote</h3><p>The team reviews the requirements and confirms the transport option that fits the load, route and timing.</p></article>
+          <article class="process-card"><div class="process-number">03</div><h3>Book and deliver</h3><p>Once confirmed, the job moves into execution with the right vehicle setup and practical delivery coordination.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="quote">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-grid">
+            <div>
+              <h2>Need dependable transport for your next load?</h2>
+              <p>Whether you need bricks delivered, bulk cargo moved or trailer capacity for larger loads, V & A Carriers CC is ready for serious enquiries from suppliers, builders and businesses across Cape Town and the Western Cape.</p>
+            </div>
+            <div class="cta-panel">
+              <strong style="display:block; font-size:1.15rem; margin-bottom:8px;">Quick contact</strong>
+              <div style="color:rgba(255,255,255,0.78);">Phone: 021 933 1748</div>
+              <div style="color:rgba(255,255,255,0.78);">Email: vnatrans@mweb.co.za</div>
+              <div style="color:rgba(255,255,255,0.78);">Location: 10 Waggie Road, Blackheath, Cape Town</div>
+              <div class="row">
+                <a class="btn btn-primary" href="tel:0219331748">Call now</a>
+                <a class="btn btn-secondary" href="mailto:vnatrans@mweb.co.za?subject=Quote%20Request%20for%20Transport">Email for a quote</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong>V & A Carriers CC</strong><br />Transport for bricks, bulk cargo, containers and construction-related loads.</div>
+      <div>10 Waggie Road, Blackheath, Cape Town, 7581<br />021 933 1748 · vnatrans@mweb.co.za</div>
+    </div>
+  </footer>
+
+  <div class="float-cta">
+    <a class="float-call" href="tel:0219331748" aria-label="Call V and A Carriers">📞</a>
+    <a class="float-quote" href="#quote" aria-label="Get a quote">Quote</a>
+  </div>
+</body>
+</html>
